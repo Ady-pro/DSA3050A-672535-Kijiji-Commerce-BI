@@ -22,8 +22,8 @@
 | `data/raw/` | Seven source CSV files used in the analysis. The original files are retained as source data. |
 | `powerbi/Kijiji_Commerce_BI.pbix` | The Power BI report file. |
 | `powerbi/Kijiji_Commerce_Theme.json` | The report theme. |
-| `docs/` | Data profile and report design documentation. The final practical write-up will also be added here. |
-| `screenshots/` | Folder reserved for screenshots of the four report pages and supporting evidence. |
+| `docs/` | Source data profile, report design guide, and the editable practical documentation (`DOCUMENTATION FINAL EXAM.wps`). |
+| `screenshots/` | Dashboard-page screenshots, Power Query profiling/cleaning evidence, DAX measure captures and validation screenshots. |
 
 **Useful project notes:** [Data profile](docs/data_profile.md) · [Report design guide](docs/report_design.md)
 
@@ -99,6 +99,19 @@ Additional helper measures support target-period actual revenue and revenue vari
 
 The report design and visual style are described in [the report design guide](docs/report_design.md).
 
+### Screenshot evidence
+
+The repository includes screenshots for all four dashboard pages and supporting development checks:
+
+| Evidence | Repository file |
+|---|---|
+| Executive Overview | [page_01_executive.png](screenshots/page_01_executive.png) |
+| Sales & Customers | [page_02_sales_customers.png](screenshots/page_02_sales_customers.png) |
+| Returns & Profitability | [page_03_returns_profit.png](screenshots/page_03_returns_profit.png) |
+| Target Monitoring | [page_04_targets.png..png](screenshots/page_04_targets.png..png) |
+
+Additional screenshots record table imports, column quality, selected cleaning steps, DAX measures, model view and manual validation.
+
 ## Validation checks
 
 The following manual checks were used to test key calculations against individual records and a store-month target:
@@ -123,8 +136,8 @@ The core Power BI report and its principal calculations have been built and chec
 - [x] Main DAX measures created
 - [x] Four report pages created
 - [x] Manual calculation checks completed for selected records and one store-month
-- [ ] Add the four final dashboard screenshots to `screenshots/`
-- [ ] Complete and add the final practical documentation (PDF and editable DOCX) to `docs/`
+- [x] Four dashboard-page screenshots and supporting Power Query/DAX/validation evidence uploaded to `screenshots/`
+- [x] Editable practical documentation uploaded to `docs/DOCUMENTATION FINAL EXAM.wps`
 - [ ] Update the executive findings with quantified insights from the final report
 - [ ] Review the final repository and Moodle submission requirements
 
@@ -133,4 +146,4 @@ The core Power BI report and its principal calculations have been built and chec
 The source data is synthetic teaching data. The results demonstrate how business intelligence methods can be used to explore performance, but they should not be interpreted as actual business results. Descriptive patterns and differences do not, by themselves, establish the causes of performance changes. Findings and recommendations in the final practical write-up should be supported by figures visible in the report.
 
 
-*Project repository documentation · Last updated: 13 December 2026*
+*Project repository documentation · Last updated: 14 December 2026*
