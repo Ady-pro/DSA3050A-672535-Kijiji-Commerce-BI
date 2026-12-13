@@ -1,7 +1,7 @@
 # Kijiji Commerce | Business Intelligence Report
 
 **DSA 3050A · Business Intelligence & Data Visualization**  
-**Project status:** In progress &nbsp;·&nbsp; **Currency:** KES &nbsp;·&nbsp; **Dataset:** Synthetic teaching data
+**Project status:** Power BI report built; final evidence and submission packaging in progress · **Currency:** KES · **Dataset:** Synthetic teaching data
 
 > A practical Power BI project exploring sales, customers, returns, profitability and store-month targets for Kijiji Commerce, a fictional Kenyan omnichannel retailer.
 
@@ -9,71 +9,133 @@
 
 |  |  |
 |---|---|
+| **Student registration number** | 672535 |
 | **Business questions** | Which stores, products and channels perform well? Where do returns affect profitability? Which stores meet their monthly targets? |
 | **Tools** | Power BI Desktop · Power Query · DAX · Git/GitHub |
 | **Reporting period** | Order dates from 1 January 2024 to 31 December 2025 |
-| **Final report** | Four interactive pages, supported by documentation and validation evidence |
+| **Final report** | Four interactive report pages, supported by data documentation and validation checks |
 
 ## Project contents
 
 | Folder / file | What it contains |
 |---|---|
-| `data/raw/` | Seven original CSV files and the supplied data dictionary. Keep these source files unchanged. |
-| `powerbi/` | Power BI theme and, when complete, the final `.pbix` report. |
-| `docs/` | Data profile, cleaning log, model design, DAX catalogue, validation and report-design notes. |
-| `screenshots/` | Power Query, model view and final report-page evidence. |
+| `data/raw/` | Seven source CSV files used in the analysis. The original files are retained as source data. |
+| `powerbi/Kijiji_Commerce_BI.pbix` | The Power BI report file. |
+| `powerbi/Kijiji_Commerce_Theme.json` | The report theme. |
+| `docs/` | Data profile and report design documentation. The final practical write-up will also be added here. |
+| `screenshots/` | Folder reserved for screenshots of the four report pages and supporting evidence. |
 
 **Useful project notes:** [Data profile](docs/data_profile.md) · [Report design guide](docs/report_design.md)
 
-## Get started in Power BI Desktop
+## Dataset overview
 
-1. Open Power BI Desktop and select **Home → Get data → Text/CSV**.
-2. Import the seven CSV files from `data/raw/`.
-3. Select **Transform data**. Perform cleaning in Power Query; do not edit the raw CSVs.
-4. Apply the documented data types and transformations, then build the relationships and measures.
-5. Import the theme from `powerbi/Kijiji_Commerce_Theme.json` using **View → Themes → Browse for themes**.
-6. Save the completed report as `powerbi/Kijiji_Commerce_Management_Report.pbix`.
-7. When reopening the report, use **Home → Refresh** and check that each source points to the CSV files in `data/raw/`.
+The project uses seven CSV tables:
 
-## Business rules to preserve
+| Source file | Rows | Columns |
+|---|---:|---:|
+| `stores.csv` | 12 | 4 |
+| `products.csv` | 120 | 7 |
+| `customers.csv` | 2,200 | 5 |
+| `orders.csv` | 12,000 | 7 |
+| `order_lines.csv` | 36,073 | 7 |
+| `returns.csv` | 2,353 | 5 |
+| `monthly_targets.csv` | 288 | 4 |
+| **Total** | **53,046** | — |
+
+The monthly target table contains targets for 12 stores across 24 months. The data is synthetic and is used only for this academic practical.
+
+## Power BI data model
+
+The report uses six active relationships:
+
+| One side | Many / related side | Cardinality | Filter direction |
+|---|---|---|---|
+| `customers[CustomerID]` | `orders[CustomerID]` | One-to-many | Single |
+| `stores[StoreID]` | `orders[StoreID]` | One-to-many | Single |
+| `stores[StoreID]` | `monthly_targets[StoreID]` | One-to-many | Single |
+| `orders[OrderID]` | `order_lines[OrderID]` | One-to-many | Single |
+| `products[ProductID]` | `order_lines[ProductID]` | One-to-many | Single |
+| `order_lines[LineID]` | `returns[LineID]` | One-to-one | Both |
+
+Revenue targets are stored at store-month grain. They should be analysed at that grain and not summed after being expanded across order-line records, which could inflate target values.
+
+## Business rules
 
 - Only orders with `OrderStatus = Completed` count toward sales, revenue, COGS and profit.
-- A blank `DiscountPct` means **0% discount**.
+- A blank `DiscountPct` is treated as a 0% discount in the calculation logic.
 - Shipping is excluded from net revenue.
-- Returns value is shown as a positive amount and subtracted once from net sales before returns.
-- Revenue targets are recorded at **store-month grain**. Do not duplicate or inflate targets by joining them to order lines.
+- Returns value is displayed as a positive amount and deducted once from net sales before returns.
+- Revenue targets are recorded at store-month grain. Avoid duplicating targets when analysing order-line data.
 - The dataset is synthetic; it does not describe real customers or a real retailer.
+
+## DAX measures
+
+The report includes measures for the main financial and performance calculations:
+
+- Gross Sales
+- Discount Amount
+- Net Sales Before Returns
+- Returns Value
+- Net Revenue
+- Cost of Goods Sold (COGS)
+- Gross Profit
+- Gross Margin %
+- Completed Orders
+- Average Order Value
+- Return Rate %
+- Revenue Target
+- Target Attainment %
+
+Additional helper measures support target-period actual revenue and revenue variance.
 
 ## Report pages
 
 | Page | Main purpose |
 |---|---|
-| **01 · Executive Overview** | Net revenue, gross profit, margin, completed orders, target attainment and monthly trend. |
-| **02 · Sales & Customers** | Category, brand, store, customer segment, channel and product performance. |
-| **03 · Returns & Profitability** | Return value and rate, return reasons, product/category margins and financial effect of returns. |
-| **04 · Target Monitoring** | Store-month actual versus target, attainment, variance and supported management actions. |
+| **01 · Executive Overview** | Net revenue, gross profit, gross margin, completed orders, target attainment and monthly revenue trend. Includes date, store and channel slicers. |
+| **02 · Sales & Customers** | Category, brand, store, customer segment, acquisition channel and top-product performance. |
+| **03 · Returns & Profitability** | Return value and rate, return reasons, category performance and profitability. |
+| **04 · Target Monitoring** | Store-month actual revenue compared with target, target attainment and revenue variance. |
 
-The visual layout and restrained colour system are described in [the report design guide](docs/report_design.md).
+The report design and visual style are described in [the report design guide](docs/report_design.md).
 
-## Documentation and quality checks
+## Validation checks
 
-The documentation is being completed alongside the Power BI work. Values, transformations, DAX outputs and business findings will be recorded only after they have been checked against the source data or the PBIX report.
+The following manual checks were used to test key calculations against individual records and a store-month target:
 
-- [x] Initial source-data profile
-- [ ] Power Query cleaning and data-quality log
-- [ ] Relational model and calendar table
-- [ ] Required DAX measures and manual validation
-- [ ] Four report pages, slicers, navigation and interaction tests
-- [ ] Five quantified insights and four prioritized recommendations
-- [ ] Final PBIX, screenshots and 2–4 page executive summary PDF
-- [ ] At least four meaningful Git commits and repository-access check
+| Test | Checked result |
+|---|---|
+| Completed order `O000001` | Gross Sales: KES 127,706.74; Discount Amount: KES 10,050.52; Net Sales Before Returns and Net Revenue: KES 117,656.22; COGS: KES 84,868.00; Gross Profit: KES 32,788.22; Completed Orders: 1. |
+| Cancelled order `O000030` | Financial measures and Completed Orders return zero. |
+| Return `R00001` / line `O000011-L2` | Returned quantity: 1 of 4; unit price: KES 18,064.06; discount: 15%; Returns Value: KES 15,354.45. |
+| Store `S01`, January 2024 | Revenue Target: KES 8,145,028.00; Actual Net Revenue: KES 3,673,254.08; Target Attainment: 45.10%. |
 
-## Limitations and authorship
+These checks support the tested calculations. They do not replace testing every possible filter combination or every row in the dataset.
 
-The source data is synthetic teaching data. Dashboard patterns can describe associations or differences, but do not by themselves establish why performance changed. Final findings and recommendations will be added after the measures and report have been validated.
+## Remaining submission evidence
 
-**AI assistance disclosure:** ChatGPT is being used for step-by-step guidance and documentation drafting. The student remains responsible for checking the Power Query steps, relationships, DAX, visuals and conclusions, and must be able to explain the submitted work.
+The core Power BI report and its principal calculations have been built and checked. The repository is still being prepared for final academic submission.
+
+- [x] Seven source CSV files included
+- [x] Initial source-data profile documented
+- [x] Power BI report saved in `powerbi/Kijiji_Commerce_BI.pbix`
+- [x] Six active model relationships configured
+- [x] Main DAX measures created
+- [x] Four report pages created
+- [x] Manual calculation checks completed for selected records and one store-month
+- [ ] Add the four final dashboard screenshots to `screenshots/`
+- [ ] Complete and add the final practical documentation (PDF and editable DOCX) to `docs/`
+- [ ] Update the executive findings with quantified insights from the final report
+- [ ] Review the final repository and Moodle submission requirements
+
+## Limitations and interpretation
+
+The source data is synthetic teaching data. The results demonstrate how business intelligence methods can be used to explore performance, but they should not be interpreted as actual business results. Descriptive patterns and differences do not, by themselves, establish the causes of performance changes. Findings and recommendations in the final practical write-up should be supported by figures visible in the report.
+
+## AI assistance disclosure
+
+ChatGPT was used for step-by-step guidance, troubleshooting and documentation drafting. The student is responsible for reviewing the source data, Power Query transformations, relationships, DAX measures, report visuals and conclusions, and should be able to explain the submitted work.
 
 ---
 
-*Project working document · Update this README as each milestone is completed.*
+*Project repository documentation · Last updated: 14 December 2026*
