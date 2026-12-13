@@ -1,0 +1,22 @@
+{
+  "name": "Kijiji Commerce - Calm Professional",
+  "dataColors": [
+    "#2A8C82",
+    "#18324B",
+    "#65839A",
+    "#D8A441",
+    "#3D8066",
+    "#C66B5B",
+    "#8B9AA6",
+    "#9DBDB8"
+  ],
+  "background": "#F4F6F8",
+  "foreground": "#253746",
+  "tableAccent": "#2A8C82",
+  "good": "#3D8066",
+  "neutral": "#D8A441",
+  "bad": "#C66B5B",
+  "maximum": "#2A8C82",
+  "center": "#D8A441",
+  "minimum": "#C66B5B"
+}
