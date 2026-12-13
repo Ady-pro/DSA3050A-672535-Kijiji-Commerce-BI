@@ -132,10 +132,5 @@ The core Power BI report and its principal calculations have been built and chec
 
 The source data is synthetic teaching data. The results demonstrate how business intelligence methods can be used to explore performance, but they should not be interpreted as actual business results. Descriptive patterns and differences do not, by themselves, establish the causes of performance changes. Findings and recommendations in the final practical write-up should be supported by figures visible in the report.
 
-## AI assistance disclosure
 
-ChatGPT was used for step-by-step guidance, troubleshooting and documentation drafting. The student is responsible for reviewing the source data, Power Query transformations, relationships, DAX measures, report visuals and conclusions, and should be able to explain the submitted work.
-
----
-
-*Project repository documentation · Last updated: 14 December 2026*
+*Project repository documentation · Last updated: 13 December 2026*
