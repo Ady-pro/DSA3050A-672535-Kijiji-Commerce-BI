@@ -1,6 +1,6 @@
 # Report Design Guide | Kijiji Commerce
 
-A restrained visual system for the four-page Power BI report. The aim is to make the report easy to scan, consistent and professional—not decorative or crowded.
+This guide describes the visual direction and the four report pages in the Kijiji Commerce Power BI project. The aim is to make the report easy to scan, consistent and professional—not decorative or crowded.
 
 ## 1. Visual direction
 
@@ -25,26 +25,26 @@ Use the supplied theme file: `powerbi/Kijiji_Commerce_Theme.json`.
 
 ## 2. Page layout
 
-Keep the same page title position, margins, typography and navigation on all four pages. A practical layout is a slim header, a main visual area and a narrow footer for page navigation or a short note. Align visuals to a grid and leave visible space between them.
+The completed report is organised into four pages with consistent page naming and a clear business purpose for each page. The final page screenshots are stored in the repository and linked below.
 
 ### Page 01 — Executive Overview
 
 **Purpose:** give management a quick view of overall performance.
 
-- Top row: five KPI cards — Net Revenue, Gross Profit, Gross Margin %, Completed Orders and Target Attainment %.
-- Main area: monthly net revenue trend as a line chart.
-- Supporting area: performance by Sales Channel or Region as a sorted bar/column chart.
-- Add a clear date slicer. Keep KPI labels short and show KES and percentage formats correctly.
+- KPI cards show Net Revenue, Gross Profit, Gross Margin %, Completed Orders and Target Attainment %.
+- A monthly revenue trend supports the overall performance view.
+- Sales channel performance provides a supporting comparison.
+- Date, Store and Sales Channel slicers support filtering.
+- Screenshot: [page_01_executive.png](../screenshots/page_01_executive.png).
 
 ### Page 02 — Sales & Customers
 
 **Purpose:** show where sales come from and which products/customer groups contribute.
 
-- Category and brand performance using sorted bar charts.
-- Store comparison using a clustered bar or column chart.
-- Customer segment composition using a simple 100% stacked bar or donut chart.
-- Acquisition channel or geography in a bar chart.
-- Top and bottom products in a compact ranked bar chart or table.
+- Category, brand and store performance comparisons.
+- Customer segment and acquisition-channel analysis.
+- Top-product performance for product-level comparison.
+- Screenshot: [page_02_sales_customers.png](../screenshots/page_02_sales_customers.png).
 
 Avoid using several pie/donut charts. Use bar charts when readers need to compare categories precisely.
 
@@ -52,32 +52,28 @@ Avoid using several pie/donut charts. Use bar charts when readers need to compar
 
 **Purpose:** show how returns affect revenue and margin.
 
-- KPI cards for Returns Value and Return Rate %.
-- Returns by reason using a sorted bar chart.
-- Return value by category or product using a bar chart.
-- Gross margin by category using a bar chart with a zero reference where appropriate.
-- Add a short, evidence-based callout identifying an area that deserves investigation after results are available.
+- Return Value and Return Rate % are used to assess the effect of returns.
+- Return reasons and category-level profitability provide supporting analysis.
+- Gross margin by category helps compare profitability across categories.
+- Screenshot: [page_03_returns_profit.png](../screenshots/page_03_returns_profit.png).
 
 ### Page 04 — Target Monitoring & Decisions
 
 **Purpose:** compare each store's monthly actual revenue with its target.
 
-- Store-month target versus actual using a clustered column chart or matrix.
-- Target attainment % by store using a sorted bar chart.
-- Revenue variance by store using a diverging bar chart or conditional formatting.
-- A concise management-actions panel based on validated results.
+- Store-month actual revenue is compared with the revenue target.
+- Target attainment and revenue variance are used to assess store performance.
+- Screenshot: [page_04_targets.png..png](../screenshots/page_04_targets.png..png).
 
 The target table is at store-month grain. Keep the target calculation separate from order-line duplication, and test how each slicer affects actual revenue and targets.
 
 ## 3. Interaction and navigation
 
-- Provide at least three useful slicers, including **Year/Date**, **Store** and **Sales Channel**.
-- Sync slicers across pages where this helps users compare the same selection.
-- Use cross-filtering only where the relationship makes business sense; test each visual after changing a slicer.
-- A Sales Channel filter should filter channel-based actual sales, but should not arbitrarily split or change a store-month target that has no channel grain.
-- Add either a report-page tooltip or a drill-through page.
-- Add simple page navigation with consistent labels such as **Overview**, **Sales**, **Returns** and **Targets**.
-- Include a reset-filters option only if it is tested and works.
+- The Executive Overview includes Date, Store and Sales Channel slicers.
+- Check that filters affect the intended visuals and do not distort target values.
+- A Sales Channel filter should affect channel-based actual sales, but should not split a store-month target that has no channel grain.
+- Validation pages are retained in the PBIX but hidden from the main dashboard navigation, keeping the four user-facing report pages focused.
+- Do not claim that slicers are synced across pages unless this has been tested in the PBIX.
 
 ## 4. Formatting rules
 
@@ -92,7 +88,7 @@ The target table is at store-month grain. Keep the target calculation separate f
 
 ## 5. Final visual QA
 
-Before taking screenshots, check that:
+The repository contains screenshots of all four report pages. Before final submission, check that:
 
 - all four pages use the same grid, font sizes, colours and navigation;
 - no title, axis label, legend or data label is clipped;
@@ -102,3 +98,15 @@ Before taking screenshots, check that:
 - page screenshots are readable at normal viewing size.
 
 > **Design principle:** prioritise clear comparisons and readable labels. A small number of well-chosen visuals is better than a crowded page.
+
+
+## 6. Screenshot evidence
+
+The four user-facing report page screenshots are stored in `screenshots/`:
+
+1. [Executive Overview](../screenshots/page_01_executive.png)
+2. [Sales & Customers](../screenshots/page_02_sales_customers.png)
+3. [Returns & Profitability](../screenshots/page_03_returns_profit.png)
+4. [Target Monitoring](../screenshots/page_04_targets.png..png)
+
+The fourth image currently has an extra `.png` in its repository filename. The link above uses the exact committed filename.
