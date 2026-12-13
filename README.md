@@ -5,6 +5,12 @@
 
 > A practical Power BI project exploring sales, customers, returns, profitability and store-month targets for Kijiji Commerce, a fictional Kenyan omnichannel retailer.
 
+## Live Power BI report
+
+[Open the Kijiji Commerce Power BI report](https://app.powerbi.com/groups/me/reports/88f40bd5-e1a1-44c3-9466-40fc1180e6eb/2597442dbc15473ed5b9?experience=power-bi)
+
+**Access note:** This is a Power BI Service report link. Viewers may need to sign in and have permission to access the report. It is not a public Publish to web link.
+
 ## Project at a glance
 
 |  |  |
