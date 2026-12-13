@@ -94,10 +94,10 @@ The checks indicate that the supplied primary keys are unique and the tested for
 
 | Table / field | Initial observation | Initial interpretation / planned handling |
 |---|---|---|
-| `order_lines.DiscountPct` | 539 blank values | The supplied business rules define a blank discount as 0%. Replace null with 0 in Power Query. |
-| `orders.SalesChannel` | 226 values contain leading and/or trailing spaces | Apply Trim and normalize category labels so equivalent channels group together. |
-| `products.Category` | 3 values contain leading and/or trailing spaces | Apply Trim so category labels group consistently. |
-| `orders.OrderDate` | 292 dates use `dd/mm/yyyy`; 11,708 use `yyyy-mm-dd` | Parse using an explicit locale/format-aware approach and validate the complete date range. |
+| `order_lines.DiscountPct` | 539 blank values | The supplied business rules define a blank discount as 0%. The Power Query cleaning evidence shows the blank-discount handling step; see [order_lines_discount_cleaned.png](../screenshots/order_lines_discount_cleaned.png). |
+| `orders.SalesChannel` | 226 values contain leading and/or trailing spaces | A cleaned SalesChannel query is documented in [orders_saleschannel_cleaned.png](../screenshots/orders_saleschannel_cleaned.png). |
+| `products.Category` | 3 values contain leading and/or trailing spaces | The category Trim operation is documented in [products_category_trimmed.png](../screenshots/products_category_trimmed.png). |
+| `orders.OrderDate` | 292 dates use `dd/mm/yyyy`; 11,708 use `yyyy-mm-dd` | The mixed-format date conversion and final date validation are documented in [orders_date_cleaned_final.png](../screenshots/orders_date_cleaned_final.png). |
 | `orders.OrderStatus` | 11,564 `Completed`; 436 `Cancelled` | Both statuses are valid business values. Measures for sales, profit and revenue must include only completed orders. |
 | `returns.ReturnDate` | 66 return dates occur after 31 December 2025; maximum observed date is 29 January 2026 | Do not delete automatically. A return can occur after its order; check date relationships and the reporting date policy. |
 
@@ -127,7 +127,7 @@ Return quantities were also aggregated by `LineID` and compared with the ordered
 | `returns.ReturnDate` | 5 January 2024 – 29 January 2026 |
 | `monthly_targets.MonthStart` | 1 January 2024 – 1 December 2025 |
 
-All order dates parsed successfully during the initial profile after mixed-format parsing. The 292 non-ISO order dates require careful Power Query conversion to avoid day/month interpretation errors.
+The source contains two date formats, so locale-aware parsing was important to avoid day/month interpretation errors. The repository includes screenshots of the conversion process and the final date check: [orders_date_conversion.png](../screenshots/orders_date_conversion.png), [orders_date_cleaned_final.png](../screenshots/orders_date_cleaned_final.png) and [orders_date_range.png](../screenshots/orders_date_range.png). The order-date reporting range remains 1 January 2024 to 31 December 2025.
 
 ## 8. Business-rule implications for modelling and analysis
 
@@ -140,13 +140,49 @@ All order dates parsed successfully during the initial profile after mixed-forma
 7. Monthly targets are at store-month grain. They must not be summed after being repeated across order lines.
 8. Original data is synthetic and must not be described as actual Kijiji Commerce customer or company data.
 
-## 9. Next steps
+## 9. Power Query profiling and cleaning evidence
 
-- Complete Power Query cleaning and record each applied transformation in `docs/data_quality_log.md`.
-- Validate row counts, null handling, category labels and date parsing after cleaning.
-- Confirm the final Power BI table names, relationships and date-table design before documenting them in `docs/model_design.md`.
-- Add screenshots and any findings only after the corresponding Power BI work has been completed.
+The initial profiling screenshots for the Stores and Products tables are saved in the repository. The supplied practical documentation records these checks:
+
+### Stores table
+
+All four fields — `StoreID`, `StoreName`, `Region` and `StoreType` — were set to Text. Column Quality showed 100% valid values, 0% errors and 0% empty values. `StoreID` and `StoreName` each had 12 distinct and 12 unique values. `Region` had 4 distinct values and `StoreType` had 2.
+
+Evidence: [stores_initial_import.png](../screenshots/stores_initial_import.png) and [stores_column_quality.png](../screenshots/stores_column_quality.png).
+
+### Products table
+
+The final data types recorded in the practical documentation are Text for `ProductID`, `ProductName`, `Category`, `Subcategory` and `Brand`; Whole Number for `UnitCostKES`; and Decimal Number for `ListPriceKES`. The price field was changed from Whole Number to Decimal Number because it contains decimal prices.
+
+Column Quality showed 100% valid values, 0% errors and 0% empty values across all seven fields. The profile recorded 120 distinct and unique ProductIDs, 7 distinct Category values, 11 distinct Subcategory values and 4 distinct Brand values.
+
+Evidence: [products_column_quality.png](../screenshots/products_column_quality.png) and [products_category_trimmed.png](../screenshots/products_category_trimmed.png).
+
+### Other recorded Power Query work
+
+The repository also contains screenshots documenting the imported tables and cleaning/evidence checks for the following:
+
+- Discount blanks in `order_lines[DiscountPct]`: [order_lines_discount_cleaned.png](../screenshots/order_lines_discount_cleaned.png).
+- Sales channel whitespace: [orders_saleschannel_cleaned.png](../screenshots/orders_saleschannel_cleaned.png).
+- Mixed order-date conversion and final range: [orders_date_cleaned_final.png](../screenshots/orders_date_cleaned_final.png).
+- Monthly target table profiling: [monthly_targets_final_quality.png](../screenshots/monthly_targets_final_quality.png).
+- Returns profile and dates: [returns_column_quality.png](../screenshots/returns_column_quality.png) and [returns_date_profile.png](../screenshots/returns_date_profile.png).
+
+The screenshots provide evidence of these steps. The original CSVs remain the source snapshot; transformations are performed in Power Query rather than by editing the raw files.
+
+## 10. Model and calculation checks
+
+The final report uses six active relationships: Customers to Orders, Stores to Orders, Stores to Monthly Targets, Orders to Order Lines, Products to Order Lines, and Order Lines to Returns. The relationship directions and cardinalities are listed in the project README and practical documentation.
+
+Selected manual validation evidence is available for a completed order, a cancelled order and a returned line. A store-month test for Store S01 in January 2024 also checked the Revenue Target, Actual Net Revenue and Target Attainment measures. See the validation screenshots in `screenshots/`.
+
+## 11. Remaining checks
+
+- Review all final visuals and slicer interactions in the PBIX before submission.
+- Confirm that the final WPS practical document and the PBIX file open correctly on the submission computer.
+- Export the practical documentation to PDF if the lecturer requires PDF format.
+- Keep the findings and recommendations in the final write-up tied to figures visible in the dashboard.
 
 ---
 
-**Profiling note:** The counts and checks in this document describe the untouched source CSVs as supplied in the examination ZIP. They are not claims that Power Query cleaning has already been completed.
+**Profiling note:** The inventory, source counts, and initial quality observations describe the supplied CSV snapshot. The later sections record Power Query steps and screenshot evidence present in the repository. Always distinguish an initial source observation from a transformation performed in Power Query.
